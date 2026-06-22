@@ -1,5 +1,14 @@
-data/tmp/*
-*.pyc
-benchmark_results/
-.pytest_cache/
+# Python
 __pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/tmp/*
+benchmark_results/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.iml
+.claude/
