@@ -5,6 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 NET_NAME="net_1"
 OUT_DIR="$ROOT_DIR/benchmark_results/$(date +%Y%m%d_%H%M%S)"
 RUN_TESTS=true
+TINA_FAILURE=0
 
 show_help() {
   cat <<'HELP'
@@ -42,7 +43,7 @@ command -v poetry >/dev/null || { echo "poetry no encontrado" >&2; exit 1; }
 {
   echo "# V2 reproducible run"
   echo
-  echo "- Fecha: $(date -Iseconds)"
+  echo "- Fecha: $(date '+%Y-%m-%dT%H:%M:%S%z')"
   echo "- Red JSON: $JSON_NET"
   echo "- Salida: $OUT_DIR"
 } > "$SUMMARY"
@@ -64,7 +65,7 @@ import time; print(time.time_ns())
 PY
 )
 ELAPSED_MS=$(( (END_NS - START_NS) / 1000000 ))
-NODES=$(grep -c '\[label=' "$DOT_OUT" 2>/dev/null || echo 0)
+NODES=$(cd "$ROOT_DIR" && poetry run python scripts/count_dot_nodes.py "$DOT_OUT")
 
 {
   echo "- Baseline_ms: $ELAPSED_MS"
@@ -73,10 +74,17 @@ NODES=$(grep -c '\[label=' "$DOT_OUT" 2>/dev/null || echo 0)
 } >> "$SUMMARY"
 
 if [[ -x "$ROOT_DIR/src/tina" && -f "$PNML_NET" ]]; then
-  "$ROOT_DIR/src/tina" "$PNML_NET" > "$OUT_DIR/tina_${NET_NAME}.txt" 2>&1 || true
+  if "$ROOT_DIR/src/tina" "$PNML_NET" > "$OUT_DIR/tina_${NET_NAME}.txt" 2>&1; then
+    echo "- TINA_estado: exit 0 (salida no comparada automáticamente)" >> "$SUMMARY"
+  else
+    status=$?
+    echo "- TINA_estado: error (exit $status; salida no comparable)" >> "$SUMMARY"
+    TINA_FAILURE=1
+  fi
   echo "- TINA_log: $OUT_DIR/tina_${NET_NAME}.txt" >> "$SUMMARY"
 else
   echo "- TINA: no ejecutado (falta src/tina ejecutable o PNML)" >> "$SUMMARY"
 fi
 
 cat "$SUMMARY"
+exit "$TINA_FAILURE"
