@@ -43,6 +43,16 @@ En la ejecución local del 12-11-2026 pasaron 11 pruebas. Entre ellas, las
 pruebas de CLI comprueban un ciclo acotado, una red mínima con ω y el conteo
 de nodos en DOT. No implican que todos los casos con ω estén validados.
 
+### Plataformas verificadas
+
+| Sistema | Python | Qué se comprobó |
+|---|---|---|
+| macOS (Apple M4), 12-11-2026 | 3.14 | `poetry install --no-root` y `poetry run pytest -q`: 11 pruebas pasan |
+| Debian 13 (contenedor arm64), 4-12-2026 | 3.13.5 | Clon limpio, Poetry instalado con `pip` dentro de un `venv`, `poetry install --no-root` y `poetry run pytest -q src/test/`: 11 pruebas pasan |
+
+En Debian hace falta `python3-venv` (`sudo apt install python3-venv python3-pip`). La prueba de Debian está documentada
+en el repositorio de la tesis, `overleaf/docs/evidence/demo-debian-20261204`.
+
 ## Uso
 
 ### Algoritmo baseline
