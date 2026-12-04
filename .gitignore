@@ -12,3 +12,6 @@ benchmark_results/
 .idea/
 *.iml
 .claude/
+
+# TINA (LAAS-CNRS) se descarga aparte: su licencia no permite redistribuirla
+src/tina

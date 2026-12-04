@@ -64,9 +64,10 @@ poetry run python src/baseline/baseline.py data/nets/net_1.json data/tmp/our_gra
 ### Pipeline con TINA/Graphviz (histórico)
 
 El `justfile` conserva el flujo original, pero no es el camino verificado de
-esta guía. Las recetas de TINA requieren un ejecutable compatible y un PNML
-de la red: `src/tina` incluido es un binario **Linux x86-64**, no ejecutable
-directamente en macOS. Además, `net_1.pnml` no está en `data/nets/`.
+esta guía. Las recetas de TINA requieren un ejecutable en `src/tina` y un PNML
+de la red. TINA no viene en el repositorio: descárguela de
+<https://projects.laas.fr/tina/> y copie el ejecutable `tina` de su sistema a
+`src/tina` (está en `.gitignore`). Además, `net_1.pnml` no está en `data/nets/`.
 `just our_process` convierte PNML y puede sobrescribir el JSON de la red;
 no lo ejecute sobre archivos que desee conservar sin antes revisar la receta.
 `just clean_tmp` elimina archivos y tampoco es necesario para esta guía.
@@ -127,8 +128,7 @@ tiempo de una ejecución aislada no constituye un benchmark.
 ├── src/
 │   ├── baseline/                   # baseline.py, parallel.py
 │   ├── common/                     # petri_net, parsing
-│   ├── test/                       # motor, parser y pruebas de CLI
-│   └── tina                        # binario histórico Linux x86-64
+│   └── test/                       # motor, parser y pruebas de CLI
 ├── scripts/
 │   └── run_reproducible.sh         # Flujo agregado de reproducibilidad
 │       count_dot_nodes.py          # Cuenta nodos etiquetados, sin arcos
@@ -153,3 +153,14 @@ V2 es histórico y sus ejemplos locales se pueden volver a ejecutar. Se mantiene
   constituye una demostración de corrección general.
 - La última campaña S3PR cross-version (junio 2026) está documentada en
   `docs/evidence/`.
+
+## Licencia
+
+MIT (ver [`LICENSE`](LICENSE)), © 2025-2026 Juan Ignacio Fernandez y Juan Pablo Saucedo Añez. Es la misma
+licencia de MinConVec, de Gabriel Valenzuela.
+
+Desarrollado como parte del Proyecto Integrador de Ingeniería en Computación de la Facultad de Ciencias
+Exactas, Físicas y Naturales (FCEFyN), Universidad Nacional de Córdoba.
+
+TINA no forma parte del repositorio ni de esta licencia. Es propiedad del LAAS-CNRS y su licencia permite instalarla
+y usarla, no redistribuirla. Por eso el 4-12-2026 se quitó el binario Linux x86-64 que estaba en `src/tina`.
